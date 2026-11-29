@@ -27,7 +27,7 @@ STATE=os.environ.get("STATE","/tmp/flag_state.txt")
 out=b""
 if os.environ.get("RESUME") and os.path.exists(STATE):
     out=open(STATE,"rb").read().strip()
-    print("resume from %r"%out, flush=True)""
+    print("resume from %r"%out, flush=True)
 for i in range(MAXLEN):
     if len(out)>i:            # resume: 已有该字节
         continue

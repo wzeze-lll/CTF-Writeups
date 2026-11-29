@@ -15,3 +15,9 @@
 ## 待补
 
 需补原始附件的 patched `d3kheap2.ko` 与 `d3kbus.ko`，放回本目录后方可复现。
+
+## 脚本说明
+
+- `exploit.c`（588 行）：revenge 版 C 利用：单次释放 cross-cache（refcount 双重释放已修复，只能每对象释放一次），经 msg_msg 再转 pipe_buffer 拿任意读写。文件头注释写明了与非 revenge 版的关键区别。
+- `exploit.py`（280 行）：`exploit.c` 的编译 / 运行 / 远程发送驱动（默认 `compile`，另有 `run`、`initramfs` 模式）；内含一份 C 利用源码字符串 `C_EXPLOIT_CODE`。
+- 两者是一对：`exploit.py` 驱动 `exploit.c`，不存在其他解法脚本。复现还缺 patched `.ko`（见上文“缺失内容”），故未验证。

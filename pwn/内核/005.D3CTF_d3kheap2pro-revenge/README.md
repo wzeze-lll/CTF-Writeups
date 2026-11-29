@@ -15,3 +15,9 @@
 ## 待补
 
 需补原始附件的 patched `d3kheap2pro.ko`，放回本目录后方可复现。
+
+## 脚本说明
+
+- `exploit.c`（568 行）：revenge 版 C 利用：单次释放 cross-cache（双重释放已修复，且无 EDIT/SHOW 功能），分两阶段经 buddy 层转移（d3kheap2_cache → kmalloc-cg-2k → kmalloc-2k）再到 pipe_buffer。文件头注释写明了 MEMCG + SLAB_BUCKETS 下的适配。
+- `exploit.py`（278 行）：`exploit.c` 的编译 / 运行 / 远程发送驱动（默认 `compile`，另有 `run`、`initramfs` 模式）；内含一份 C 利用源码字符串 `C_EXPLOIT_CODE`。
+- 两者是一对：`exploit.py` 驱动 `exploit.c`，不存在其他解法脚本。复现还缺 patched `.ko`（见上文“缺失内容”），故未验证。
