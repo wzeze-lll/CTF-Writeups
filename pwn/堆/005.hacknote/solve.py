@@ -2,20 +2,23 @@
 
 from pwn import *
 
-exe = ELF("./core.59445_patched")
+exe = ELF("./hacknote")
 
 context.binary = exe
 
 
 def conn():
     if args.LOCAL:
-        io = process('hacknote')
+        io = process('./hacknote')
         if args.GDB:
-            gdb.attach(r)
+            gdb.attach(io)
     else:
         io = remote("addr", 1337)
 
     return io
+
+
+io = conn()
 
 
 def add(size,content):
