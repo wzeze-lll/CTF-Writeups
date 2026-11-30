@@ -1,4 +1,4 @@
-# 注意：本文件是 Python 2 语法历史旧稿（第 64 行用 Python 2 的 print 语句，如 print "heap_base----->" ...），请勿当作 Python 3 脚本运行；仅作历史留存。
+# 注意：本文件是 Python 2 语法历史旧稿（第 65 行用 Python 2 的 print 语句，如 print "heap_base----->" ...），请勿当作 Python 3 脚本运行；仅作历史留存。
 from pwn import *
 # io = process('./babyheap')
 io = remote("challenge.example.invalid", 9999, ssl=True, sni="challenge.example.invalid")

@@ -1,4 +1,4 @@
-# 注意：本文件是 Python 2 反编译产物（Python 2.7 字节码，uncompyle6 输出），含 Python 2 的 print 语句（如第 7 行 print 'Welcome to Re World!'），请勿当作 Python 3 脚本运行；仅作历史留存。
+# 注意：本文件是 Python 2 反编译产物（Python 2.7 字节码，uncompyle6 输出），含 Python 2 的 print 语句（如第 8 行 print 'Welcome to Re World!'），请勿当作 Python 3 脚本运行；仅作历史留存。
 # uncompyle6 version 3.9.3
 # Python bytecode version base 2.7 (62211)
 # Decompiled from: Python 3.9.6 (default, Apr 17 2026, 18:15:52) 
